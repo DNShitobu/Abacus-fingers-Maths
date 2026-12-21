@@ -1,0 +1,894 @@
+{
+ "levels": [
+  {
+   "id": 1,
+   "title": {
+    "en": "Numbers on your hands",
+    "fr": "Les nombres sur tes mains"
+   }
+  },
+  {
+   "id": 2,
+   "title": {
+    "en": "Adding",
+    "fr": "Additionner"
+   }
+  },
+  {
+   "id": 3,
+   "title": {
+    "en": "Subtracting",
+    "fr": "Soustraire"
+   }
+  },
+  {
+   "id": 4,
+   "title": {
+    "en": "Times and sharing",
+    "fr": "Multiplier et partager"
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "l01",
+   "level": 1,
+   "source": "channel",
+   "title": {
+    "en": "Your two hands",
+    "fr": "Tes deux mains"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Hi! I am Shitobu. This is Chentiwuni. Today your hands become an abacus.",
+      "fr": "Salut ! Je suis Shitobu. Voici Chentiwuni. Aujourd'hui, tes mains deviennent un boulier."
+     },
+     "hands": [
+      0,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Look at 25. The 5 is in the ones place. The 2 is in the tens place.",
+      "fr": "Regarde 25. Le 5 est à la place des unités. Le 2 est à la place des dizaines."
+     },
+     "hands": [
+      2,
+      5
+     ],
+     "banner": "25"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The right hand is the Ones Hand. The left hand is the Tens Hand.",
+      "fr": "La main droite est la main des unités. La main gauche est la main des dizaines."
+     },
+     "hands": [
+      2,
+      5
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "On the Ones Hand, the thumb is worth 5.",
+      "fr": "Sur la main des unités, le pouce vaut 5."
+     },
+     "hands": [
+      0,
+      5
+     ],
+     "banner": ""
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Each finger is worth 1.",
+      "fr": "Chaque doigt vaut 1."
+     },
+     "hands": [
+      0,
+      9
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "On the Tens Hand, the thumb is worth 50.",
+      "fr": "Sur la main des dizaines, le pouce vaut 50."
+     },
+     "hands": [
+      5,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Each finger is worth 10.",
+      "fr": "Chaque doigt vaut 10."
+     },
+     "hands": [
+      9,
+      0
+     ]
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "Same hand, but ten times bigger. Now let's build numbers.",
+      "fr": "Même main, mais dix fois plus grande. Construisons des nombres."
+     },
+     "hands": [
+      0,
+      0
+     ]
+    }
+   ],
+   "practice": {
+    "type": "represent",
+    "items": [
+     5,
+     50,
+     1,
+     10,
+     6,
+     60
+    ],
+    "count": 6
+   }
+  },
+  {
+   "id": "l02",
+   "level": 1,
+   "source": "channel",
+   "title": {
+    "en": "Make 1 to 9",
+    "fr": "Fais de 1 à 9"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 2. Two fingers is 2.",
+      "fr": "Montre 2. Deux doigts font 2."
+     },
+     "hands": [
+      0,
+      2
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 5. Just the thumb. It is worth 5.",
+      "fr": "Montre 5. Seulement le pouce. Il vaut 5."
+     },
+     "hands": [
+      0,
+      5
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 6. The thumb is 5, plus one finger is 1. Five plus one is six.",
+      "fr": "Montre 6. Le pouce fait 5, plus un doigt fait 1. Cinq plus un font six."
+     },
+     "hands": [
+      0,
+      6
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 7. Thumb plus two fingers. Five plus one plus one.",
+      "fr": "Montre 7. Le pouce plus deux doigts. Cinq plus un plus un."
+     },
+     "hands": [
+      0,
+      7
+     ]
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "9 is the thumb and all four fingers.",
+      "fr": "9, c'est le pouce et les quatre doigts."
+     },
+     "hands": [
+      0,
+      9
+     ]
+    }
+   ],
+   "practice": {
+    "type": "represent",
+    "min": 1,
+    "max": 9,
+    "count": 6
+   }
+  },
+  {
+   "id": "l03",
+   "level": 1,
+   "source": "channel",
+   "title": {
+    "en": "Make 10 to 90",
+    "fr": "Fais de 10 à 90"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Now the Tens Hand. One finger is 10.",
+      "fr": "Maintenant la main des dizaines. Un doigt fait 10."
+     },
+     "hands": [
+      1,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Two fingers is 20.",
+      "fr": "Deux doigts font 20."
+     },
+     "hands": [
+      2,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The thumb is 50.",
+      "fr": "Le pouce fait 50."
+     },
+     "hands": [
+      5,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 60. Thumb plus one finger. Fifty plus ten.",
+      "fr": "Montre 60. Le pouce plus un doigt. Cinquante plus dix."
+     },
+     "hands": [
+      6,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 90. Thumb plus four fingers. Fifty plus ten, ten, ten, ten.",
+      "fr": "Montre 90. Le pouce plus quatre doigts. Cinquante plus dix, dix, dix, dix."
+     },
+     "hands": [
+      9,
+      0
+     ]
+    }
+   ],
+   "practice": {
+    "type": "represent",
+    "tens": true,
+    "count": 6
+   }
+  },
+  {
+   "id": "l04",
+   "level": 1,
+   "source": "channel",
+   "title": {
+    "en": "Both hands together",
+    "fr": "Les deux mains ensemble"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Let's make 53. Tens Hand first. The thumb is fifty.",
+      "fr": "Faisons 53. D'abord la main des dizaines. Le pouce fait cinquante."
+     },
+     "hands": [
+      5,
+      0
+     ],
+     "banner": "53"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Ones Hand now. Three fingers. That is 53.",
+      "fr": "Maintenant la main des unités. Trois doigts. Cela fait 53."
+     },
+     "hands": [
+      5,
+      3
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Now 76. Left: thumb plus two fingers is 70. Right: thumb plus one finger is 6.",
+      "fr": "Maintenant 76. À gauche : le pouce plus deux doigts font 70. À droite : le pouce plus un doigt font 6."
+     },
+     "hands": [
+      7,
+      6
+     ],
+     "banner": "76"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The biggest number is 99. Both thumbs and all eight fingers.",
+      "fr": "Le plus grand nombre est 99. Les deux pouces et les huit doigts."
+     },
+     "hands": [
+      9,
+      9
+     ],
+     "banner": "99"
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "That is a lot of fingers!",
+      "fr": "Ça fait beaucoup de doigts !"
+     },
+     "hands": [
+      9,
+      9
+     ]
+    }
+   ],
+   "practice": {
+    "type": "represent",
+    "min": 11,
+    "max": 99,
+    "count": 8
+   }
+  },
+  {
+   "id": "l05",
+   "level": 2,
+   "source": "standard",
+   "title": {
+    "en": "Adding on one hand",
+    "fr": "Additionner avec une main"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Start with 1 on the Ones Hand. Add 2 more fingers.",
+      "fr": "Commence avec 1 sur la main des unités. Ajoute 2 doigts."
+     },
+     "hands": [
+      0,
+      1
+     ],
+     "banner": "1 + 2"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Now you show 3. So 1 + 2 = 3.",
+      "fr": "Maintenant tu montres 3. Donc 1 + 2 = 3."
+     },
+     "hands": [
+      0,
+      3
+     ],
+     "banner": "1 + 2 = 3"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Try 2 + 2. Show 2, then raise two more fingers.",
+      "fr": "Essaie 2 + 2. Montre 2, puis lève deux doigts de plus."
+     },
+     "hands": [
+      0,
+      2
+     ],
+     "banner": "2 + 2"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "2 + 2 = 4.",
+      "fr": "2 + 2 = 4."
+     },
+     "hands": [
+      0,
+      4
+     ],
+     "banner": "2 + 2 = 4"
+    }
+   ],
+   "practice": {
+    "type": "add_fingers",
+    "count": 6
+   }
+  },
+  {
+   "id": "l06",
+   "level": 2,
+   "source": "standard",
+   "title": {
+    "en": "Adding with the thumb",
+    "fr": "Additionner avec le pouce"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Start with 2. To add 5, just raise the thumb.",
+      "fr": "Commence avec 2. Pour ajouter 5, lève simplement le pouce."
+     },
+     "hands": [
+      0,
+      2
+     ],
+     "banner": "2 + 5"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The thumb is 5, so 2 + 5 = 7.",
+      "fr": "Le pouce vaut 5, donc 2 + 5 = 7."
+     },
+     "hands": [
+      0,
+      7
+     ],
+     "banner": "2 + 5 = 7"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Now start with 6, thumb plus one finger. Add 2 fingers.",
+      "fr": "Maintenant commence avec 6, le pouce plus un doigt. Ajoute 2 doigts."
+     },
+     "hands": [
+      0,
+      6
+     ],
+     "banner": "6 + 2"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "6 + 2 = 8.",
+      "fr": "6 + 2 = 8."
+     },
+     "hands": [
+      0,
+      8
+     ],
+     "banner": "6 + 2 = 8"
+    }
+   ],
+   "practice": {
+    "type": "add_direct",
+    "count": 6
+   }
+  },
+  {
+   "id": "l07",
+   "level": 2,
+   "source": "channel",
+   "title": {
+    "en": "Two-digit adding, no carry",
+    "fr": "Additions à deux chiffres, sans retenue"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Today we add. The numbers stay easy: no carrying.",
+      "fr": "Aujourd'hui, nous additionnons. Les nombres restent simples : sans retenue."
+     },
+     "hands": [
+      8,
+      0
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 63. Then add 25.",
+      "fr": "Montre 63. Puis ajoute 25."
+     },
+     "hands": [
+      6,
+      3
+     ],
+     "banner": "63 + 25"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Add 20. Two more fingers on the Tens Hand.",
+      "fr": "Ajoute 20. Deux doigts de plus sur la main des dizaines."
+     },
+     "hands": [
+      8,
+      3
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Add 5. Raise the thumb on the Ones Hand.",
+      "fr": "Ajoute 5. Lève le pouce sur la main des unités."
+     },
+     "hands": [
+      8,
+      8
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Read it. Left is 80, right is 8. The answer is 88.",
+      "fr": "Lis le résultat. À gauche 80, à droite 8. La réponse est 88."
+     },
+     "hands": [
+      8,
+      8
+     ],
+     "banner": "63 + 25 = 88"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Another one: 42 + 51 = 93. Add the tens, then the ones.",
+      "fr": "Un autre : 42 + 51 = 93. Ajoute les dizaines, puis les unités."
+     },
+     "hands": [
+      9,
+      3
+     ],
+     "banner": "42 + 51 = 93"
+    }
+   ],
+   "practice": {
+    "type": "add2_nocarry",
+    "count": 6
+   }
+  },
+  {
+   "id": "l08",
+   "level": 2,
+   "source": "standard",
+   "title": {
+    "en": "Small friends",
+    "fr": "Les petits amis"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 3. We want to add 4. But only one finger is left!",
+      "fr": "Montre 3. Nous voulons ajouter 4. Mais il ne reste qu'un doigt !"
+     },
+     "hands": [
+      0,
+      3
+     ],
+     "banner": "3 + 4"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Use a small friend: add 5, then take away 1.",
+      "fr": "Utilise un petit ami : ajoute 5, puis enlève 1."
+     },
+     "hands": [
+      0,
+      8
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Raise the thumb (+5). Lower one finger (−1). Now you show 7.",
+      "fr": "Lève le pouce (+5). Baisse un doigt (−1). Maintenant tu montres 7."
+     },
+     "hands": [
+      0,
+      7
+     ],
+     "banner": "3 + 4 = 7"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The friends of 5 are: 1 and 4, 2 and 3. Add 4 means +5 −1. Add 3 means +5 −2.",
+      "fr": "Les amis de 5 sont : 1 et 4, 2 et 3. Ajouter 4, c'est +5 −1. Ajouter 3, c'est +5 −2."
+     },
+     "hands": [
+      0,
+      7
+     ]
+    }
+   ],
+   "practice": {
+    "type": "add_small",
+    "count": 6
+   }
+  },
+  {
+   "id": "l09",
+   "level": 2,
+   "source": "standard",
+   "title": {
+    "en": "Big friends",
+    "fr": "Les grands amis"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 8. We want to add 5. The Ones Hand is almost full.",
+      "fr": "Montre 8. Nous voulons ajouter 5. La main des unités est presque pleine."
+     },
+     "hands": [
+      0,
+      8
+     ],
+     "banner": "8 + 5"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Use a big friend: add 10 on the Tens Hand, then take away 5.",
+      "fr": "Utilise un grand ami : ajoute 10 sur la main des dizaines, puis enlève 5."
+     },
+     "hands": [
+      1,
+      8
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Lower the thumb (−5). Now you show 13.",
+      "fr": "Baisse le pouce (−5). Maintenant tu montres 13."
+     },
+     "hands": [
+      1,
+      3
+     ],
+     "banner": "8 + 5 = 13"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The friends of 10 are: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5.",
+      "fr": "Les amis de 10 sont : 1 et 9, 2 et 8, 3 et 7, 4 et 6, 5 et 5."
+     },
+     "hands": [
+      1,
+      3
+     ]
+    }
+   ],
+   "practice": {
+    "type": "add_big",
+    "count": 6
+   }
+  },
+  {
+   "id": "l10",
+   "level": 3,
+   "source": "channel",
+   "title": {
+    "en": "Two-digit subtracting, no borrow",
+    "fr": "Soustractions à deux chiffres, sans emprunt"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 98. We take away 43.",
+      "fr": "Montre 98. Nous enlevons 43."
+     },
+     "hands": [
+      9,
+      8
+     ],
+     "banner": "98 − 43"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 40. Lower four fingers on the Tens Hand.",
+      "fr": "Enlève 40. Baisse quatre doigts sur la main des dizaines."
+     },
+     "hands": [
+      5,
+      8
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 3. Lower three fingers on the Ones Hand.",
+      "fr": "Enlève 3. Baisse trois doigts sur la main des unités."
+     },
+     "hands": [
+      5,
+      5
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Read it. The answer is 55.",
+      "fr": "Lis le résultat. La réponse est 55."
+     },
+     "hands": [
+      5,
+      5
+     ],
+     "banner": "98 − 43 = 55"
+    }
+   ],
+   "practice": {
+    "type": "sub2_noborrow",
+    "count": 6
+   }
+  },
+  {
+   "id": "l11",
+   "level": 3,
+   "source": "standard",
+   "title": {
+    "en": "Small friends, subtracting",
+    "fr": "Les petits amis, en soustrayant"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 7. We want to take away 4. But only two fingers are up!",
+      "fr": "Montre 7. Nous voulons enlever 4. Mais seulement deux doigts sont levés !"
+     },
+     "hands": [
+      0,
+      7
+     ],
+     "banner": "7 − 4"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Lower the thumb (−5).",
+      "fr": "Baisse le pouce (−5)."
+     },
+     "hands": [
+      0,
+      2
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Then raise one finger (+1). Now you show 3.",
+      "fr": "Puis lève un doigt (+1). Maintenant tu montres 3."
+     },
+     "hands": [
+      0,
+      3
+     ],
+     "banner": "7 − 4 = 3"
+    }
+   ],
+   "practice": {
+    "type": "sub_small",
+    "count": 6
+   }
+  },
+  {
+   "id": "l12",
+   "level": 3,
+   "source": "standard",
+   "title": {
+    "en": "Big friends, subtracting",
+    "fr": "Les grands amis, en soustrayant"
+   },
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Show 13. We want to take away 5. The Ones Hand only shows 3.",
+      "fr": "Montre 13. Nous voulons enlever 5. La main des unités ne montre que 3."
+     },
+     "hands": [
+      1,
+      3
+     ],
+     "banner": "13 − 5"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 10 from the Tens Hand.",
+      "fr": "Enlève 10 de la main des dizaines."
+     },
+     "hands": [
+      0,
+      3
+     ]
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Then add back 5 on the Ones Hand. Now you show 8.",
+      "fr": "Puis remets 5 sur la main des unités. Maintenant tu montres 8."
+     },
+     "hands": [
+      0,
+      8
+     ],
+     "banner": "13 − 5 = 8"
+    }
+   ],
+   "practice": {
+    "type": "sub_big",
+    "count": 6
+   }
+  },
+  {
+   "id": "l13",
+   "level": 4,
+   "planned": true,
+   "title": {
+    "en": "Times tables with fingers",
+    "fr": "Les tables avec les doigts"
+   }
+  },
+  {
+   "id": "l14",
+   "level": 4,
+   "planned": true,
+   "title": {
+    "en": "Multiplying bigger numbers",
+    "fr": "Multiplier de plus grands nombres"
+   }
+  },
+  {
+   "id": "l15",
+   "level": 4,
+   "planned": true,
+   "title": {
+    "en": "Division as sharing",
+    "fr": "La division comme partage"
+   }
+  },
+  {
+   "id": "l16",
+   "level": 4,
+   "planned": true,
+   "title": {
+    "en": "Division with leftovers",
+    "fr": "La division avec reste"
+   }
+  }
+ ]
+}

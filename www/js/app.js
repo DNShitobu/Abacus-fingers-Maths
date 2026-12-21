@@ -48,6 +48,7 @@ let actx = null;
 function beep(ok) {
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
     const notes = ok ? [660, 880] : [220, 180];
     notes.forEach((f, i) => {
       const o = actx.createOscillator(), g = actx.createGain();
@@ -58,16 +59,27 @@ function beep(ok) {
     });
   } catch (e) { /* no audio */ }
 }
+const nativeTTS = () => { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.TextToSpeech; };
 function speak(text) {
-  if (!prefs || prefs.voice === false || !('speechSynthesis' in window)) return;
+  if (!prefs || prefs.voice === false) return;
+  const L = (LANGS.find((l) => l.id === lang()) || LANGS[0]).speech;
+  const n = nativeTTS();
+  if (n) {
+    n.speak({ text, lang: L, rate: 0.95, pitch: 1.05, volume: 1.0, queueStrategy: 0 }).catch(() => { /* no voice installed */ });
+    return;
+  }
+  if (!('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = (LANGS.find((l) => l.id === lang()) || LANGS[0]).speech; u.rate = 0.92; u.pitch = 1.05;
+    u.lang = L; u.rate = 0.92; u.pitch = 1.05;
     speechSynthesis.speak(u);
   } catch (e) { /* ignore */ }
 }
-const stopSpeech = () => { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } };
+const stopSpeech = () => {
+  const n = nativeTTS();
+  try { if (n) n.stop(); else speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+};
 
 /* ---------- hands ---------- */
 const spriteUrl = (v) => 'assets/hands/' + prefs.tone + '/' + v + '.webp';

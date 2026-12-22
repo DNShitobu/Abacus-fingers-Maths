@@ -4,11 +4,11 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 const out = path.resolve(process.argv[2] || './out');
 const TONES = [
   ['honey',    [0.74,0.50,0.35], 1.00],
-  ['caramel',  [0.62,0.40,0.27], 1.03],
-  ['chestnut', [0.50,0.31,0.20], 1.08],
-  ['cocoa',    [0.40,0.24,0.15], 1.16],
-  ['espresso', [0.30,0.17,0.11], 1.26],
-  ['ebony',    [0.22,0.12,0.08], 1.38],
+  ['caramel',  [0.62,0.40,0.27], 1.00],
+  ['chestnut', [0.50,0.31,0.20], 1.04],
+  ['cocoa',    [0.38,0.22,0.15], 1.06],
+  ['espresso', [0.26,0.15,0.105], 1.08],
+  ['ebony',    [0.17,0.10,0.075], 1.12],
 ];
 const PALM = [0.85,0.62,0.50];
 const FINGER_REST = [1.0,1.0,0.97,0.94]; // how tightly each folded finger curls

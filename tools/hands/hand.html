@@ -6,7 +6,7 @@ uniform vec2 uRes; uniform vec4 uBox; uniform vec4 uCurl; uniform float uThumb; 
 out vec4 outc;
 vec3 J[20]; vec3 T[4];
 int mat=0;
-float sdCap(vec3 p, vec3 a, vec3 b, float ra, float rb){ vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-mix(ra,rb,h); }
+float sdCap(vec3 p, vec3 a, vec3 b, float ra, float rb){ vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-mix(ra,rb,h)+0.07*sin(3.14159*h); }
 float sdEll(vec3 p, vec3 c, vec3 r){ vec3 q=(p-c)/r; float k0=length(q); float k1=length(q/r); return k0*(k0-1.0)/k1; }
 float sdRBox(vec3 p, vec3 b, float r){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0)-r; }
 float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
@@ -52,7 +52,7 @@ float map(vec3 p){
     float df=sdCap(p,J[i*4],J[i*4+1],RAD0,RAD1);
     df=min(df,sdCap(p,J[i*4+1],J[i*4+2],RAD1,RAD2));
     df=min(df,sdCap(p,J[i*4+2],J[i*4+3],RAD2,RAD3));
-    float k=0.5;
+    float k=0.85;
     float dd=smin(d,df,k);
     if(df<d) mat=i+1;
     d=dd;
@@ -84,6 +84,7 @@ vec4 shade(vec3 p){
   // pores bump
   vec3 gb=vec3(noise(p*40.0+1.7),noise(p*40.0+9.1),noise(p*40.0+4.3))-0.5;
   n=normalize(n+gb*0.06);
+  float fa=smoothstep(-5.6,-8.0,p.y); n=normalize(n+vec3(0.035*sin(p.x*4.2+0.6)*(0.6+0.4*noise(vec3(p.x*2.0,p.y*0.5,1.0))),0.0,0.0)*fa);
   vec3 L=normalize(vec3(-0.55,0.75,0.95));
   float dif=clamp((dot(n,L)+0.35)/1.35,0.0,1.0);
   float fil=clamp(dot(n,normalize(vec3(0.8,-0.1,0.5))),0.0,1.0)*0.22;
@@ -98,12 +99,18 @@ vec4 shade(vec3 p){
       vec3 a=J[i*4+j-1], b=J[i*4+j]; vec3 ax=normalize(b-a); vec3 jp=b; 
       if(j==3) { jp=b; }
       float al=dot(p-J[i*4+j],ax); float r=length((p-J[i*4+j])-ax*al);
-      if(j<3 && r<1.25) cr=max(cr,exp(-al*al/0.025)*0.40*smoothstep(1.35,0.7,r));
+      if(j<3 && r<1.2){ float w=smoothstep(1.2,0.6,r);
+        float l1=exp(-al*al/0.012), l2=exp(-(al-0.34)*(al-0.34)/0.006), l3=exp(-(al+0.30)*(al+0.30)/0.006);
+        cr=max(cr,w*(0.30*l1+0.07*l2+0.06*l3)); }
     }
     // palm lines
-    if(p.y<4.0 && mat==0){ float dl=crease(p.xy); cr=max(cr,smoothstep(0.22,0.0,dl)*0.30); }
+    if(p.y<4.0 && mat==0){ float dl=crease(p.xy); cr=max(cr,max(smoothstep(0.42,0.0,dl)*0.10,smoothstep(0.11,0.0,dl)*0.22)); }
   }
+  float wl=abs(p.y+5.35+0.18*cos(p.x*0.7)); float wl2=abs(p.y+5.85+0.14*cos(p.x*0.7));
+  if(n.z>0.1 && abs(p.x)<2.3) cr=max(cr,max(smoothstep(0.16,0.0,wl)*0.20,smoothstep(0.12,0.0,wl2)*0.12));
   col*=1.0-0.55*cr;
+  col*=mix(vec3(1.0,0.965,0.95),vec3(1.0,1.02,1.02),noise(p*1.6+3.0));
+  col=mix(col,col*vec3(1.05,0.9,0.86),smoothstep(2.5,0.0,length(p.xy-vec2(0.3,-1.2)))*0.18*step(0.2,n.z));
   vec3 v=vec3(0,0,1);
   float rim=pow(1.0-clamp(dot(n,v),0.0,1.0),2.2);
   vec3 sss=vec3(0.78,0.26,0.18)*rim*0.35;
@@ -114,7 +121,7 @@ vec4 shade(vec3 p){
   tip=max(tip,smoothstep(1.7,0.0,length(p-T[3])));
   c=mix(c,c*vec3(1.1,0.82,0.78),tip*0.5);
   vec3 h=normalize(L+v);
-  float spec=pow(clamp(dot(n,h),0.0,1.0),38.0)*0.18*(0.6+0.4*nz);
+  float lum=dot(uSkin,vec3(0.3,0.59,0.11)); float spec=pow(clamp(dot(n,h),0.0,1.0),38.0)*(0.14+0.5*max(0.0,0.45-lum))*(0.6+0.4*nz);
   c+=spec;
   return vec4(c,1.0);
 }

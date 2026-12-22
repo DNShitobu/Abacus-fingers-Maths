@@ -5,7 +5,14 @@
  "start_url": "./index.html",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#d9f1f2",
- "theme_color": "#1b6b73",
- "icons": [{"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
 }

@@ -246,13 +246,18 @@ window.AF_TEST = { GEN };
 const app = document.getElementById('app');
 let current = null;                 // { pair, ... } for the active screen
 function go(screen, arg) { stopSpeech(); current = null; screens[screen](arg); window.scrollTo(0, 0); }
+const ICON = {
+  back: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  gear: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+  speaker: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>',
+};
 const starsStr = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
 const screens = {
   welcome() {
     const sel = { tone: prefs ? prefs.tone : 'chestnut', lang: prefs ? prefs.lang : 'en' };
     prefs = prefs || { tone: sel.tone, lang: sel.lang, voice: true, swap: false };
-    app.innerHTML = '<h1>' + esc(t('appName')) + '</h1><p>' + esc(t('tagline')) + '</p>' +
+    app.innerHTML = '<h1>' + esc(t('appName')) + '</h1><p class="tagline">' + esc(t('tagline')) + '</p>' +
       '<div class="board"><div class="banner">53</div><div id="pv"></div></div>' +
       '<h2>' + esc(t('chooseTone')) + '</h2><div class="tones" id="tones"></div>' +
       '<h2>' + esc(t('chooseLang')) + '</h2><div class="langs" id="langs"></div>' +
@@ -265,7 +270,7 @@ const screens = {
   },
   home() {
     const lessons = data.lessons, wrongCount = wrong.length;
-    let html = '<div class="top"><h1 style="font-size:24px;flex:1">' + esc(t('appName')) + '</h1><button class="icon" id="set" aria-label="' + esc(t('settings')) + '">⚙</button></div>';
+    let html = '<div class="top"><h1 style="font-size:24px;flex:1">' + esc(t('appName')) + '</h1><button class="icon" id="set" aria-label="' + esc(t('settings')) + '">' + ICON.gear + '</button></div>';
     if (wrongCount) html += '<button class="btn alt" id="rev">' + esc(t('review')) + ' (' + wrongCount + ')</button>';
     html += '<button class="btn" id="mix">' + esc(t('mixed')) + '</button>';
     data.levels.forEach((lv) => {
@@ -273,7 +278,7 @@ const screens = {
       lessons.filter((l) => l.level === lv.id).forEach((l) => {
         const idx = lessons.indexOf(l) + 1, st = progress[l.id] ? progress[l.id].stars : 0;
         html += '<button class="lesson' + (l.planned ? ' planned' : '') + '" data-id="' + l.id + '"><span class="n">' + idx + '</span><span class="tt">' + esc(tx(l.title)) +
-          '</span><span class="st">' + (l.planned ? esc(t('soon')) : starsStr(st)) + '</span></button>';
+          '</span><span class="st' + (st || l.planned ? '' : ' none') + '">' + (l.planned ? esc(t('soon')) : starsStr(st)) + '</span></button>';
       });
       html += '</div></div>';
     });
@@ -286,23 +291,23 @@ const screens = {
     }));
   },
   planned(l) {
-    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('back')) + '">←</button><h2>' + esc(tx(l.title)) + '</h2></div><div class="card"><h2>' +
+    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('back')) + '">' + ICON.back + '</button><h2>' + esc(tx(l.title)) + '</h2></div><div class="card"><h2>' +
       esc(t('plannedTitle')) + '</h2><p style="margin-top:8px">' + esc(t('plannedBody')) + '</p></div>';
     document.getElementById('bk').onclick = () => go('home');
   },
   lesson(l) {
     let i = 0; const n = l.steps.length;
-    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('home')) + '">←</button><h2>' + esc(tx(l.title)) + '</h2><span class="note" id="cnt"></span></div>' +
+    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('home')) + '">' + ICON.back + '</button><h2>' + esc(tx(l.title)) + '</h2><span class="note" id="cnt"></span></div>' +
       '<div class="board"><div class="banner" id="ban"></div><div id="pv"></div></div><div class="dots" id="dots"></div>' +
-      '<div class="say"><span class="who" id="who"></span><p id="txt"></p></div>' +
-      '<div class="row"><button class="btn alt grow" id="prev">' + esc(t('back')) + '</button><button class="icon" id="snd" aria-label="' + esc(t('replay')) + '">🔊</button><button class="btn grow" id="nxt"></button></div>';
+      '<div class="say" id="sayb"><span class="who" id="who"></span><p id="txt"></p></div>' +
+      '<div class="row dock"><button class="btn alt grow" id="prev">' + esc(t('back')) + '</button><button class="icon solid" id="snd" aria-label="' + esc(t('replay')) + '">' + ICON.speaker + '</button><button class="btn grow" id="nxt"></button></div>';
     const pair = makePair(); document.getElementById('pv').appendChild(pair.el);
     let hands = [0, 0], banner = '';
     const draw = () => {
       const s = l.steps[i];
       if (s.hands) hands = s.hands; if (s.banner !== undefined) banner = s.banner;
       pair.set(hands); document.getElementById('ban').textContent = banner;
-      const who = document.getElementById('who'); who.textContent = NAMES[s.who || 'S']; who.className = 'who ' + (s.who || 'S');
+      const who = document.getElementById('who'); who.textContent = NAMES[s.who || 'S']; who.className = 'who ' + (s.who || 'S'); document.getElementById('sayb').className = 'say ' + (s.who || 'S');
       document.getElementById('txt').textContent = tx(s.say); speak(tx(s.say));
       document.getElementById('cnt').textContent = t('stepOf', { i: i + 1, n });
       document.getElementById('dots').innerHTML = l.steps.map((_, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('');
@@ -319,12 +324,12 @@ const screens = {
   quiz(arg) {
     let qs, lesson = arg.lesson;
     if (arg.review) qs = wrong.slice(-10).reverse().map((w) => Object.assign({}, w)); else if (arg.mixed) qs = makeMixed(20); else qs = makeQuestions(lesson, lesson.practice.count || 10);
-    if (!qs.length) { app.innerHTML = '<div class="top"><button class="icon" id="bk">←</button></div><div class="card"><p>' + esc(t('reviewEmpty')) + '</p></div>'; document.getElementById('bk').onclick = () => go('home'); return; }
+    if (!qs.length) { app.innerHTML = '<div class="top"><button class="icon" id="bk">' + ICON.back + '</button></div><div class="card"><p>' + esc(t('reviewEmpty')) + '</p></div>'; document.getElementById('bk').onclick = () => go('home'); return; }
     let i = 0, correct = 0, checked = false;
-    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('home')) + '">←</button><h2>' + esc(arg.review ? t('review') : arg.mixed ? t('mixed') : tx(lesson.title)) + '</h2><span class="note" id="cnt"></span></div>' +
+    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('home')) + '">' + ICON.back + '</button><h2>' + esc(arg.review ? t('review') : arg.mixed ? t('mixed') : tx(lesson.title)) + '</h2><span class="note" id="cnt"></span></div>' +
       '<p class="prompt" id="pr"></p><div class="board"><div class="num" id="rd"></div><div id="pv"></div></div>' +
       '<p class="note" id="hn">' + esc(t('tapHint')) + '</p><p class="fb" id="fb"></p>' +
-      '<div class="row"><button class="btn alt grow" id="hint">' + esc(t('hint')) + '</button><button class="btn grow" id="chk">' + esc(t('check')) + '</button></div>';
+      '<div class="row dock"><button class="btn alt grow" id="hint">' + esc(t('hint')) + '</button><button class="btn grow" id="chk">' + esc(t('check')) + '</button></div>';
     const $ = (id) => document.getElementById(id);
     const pair = makePair({ interactive: true, onChange: (v) => { const q = qs[i]; $('rd').textContent = q && q.rem ? v[0] + ' r ' + v[1] : v[0] * 10 + v[1]; } });
     $('pv').appendChild(pair.el);
@@ -362,7 +367,7 @@ const screens = {
   },
   settings() {
     const sw = (id, label, on) => '<div class="switch"><span>' + esc(label) + '</span><button class="btn alt" id="' + id + '" aria-pressed="' + on + '">' + esc(on ? t('on') : t('off')) + '</button></div>';
-    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('back')) + '">←</button><h2>' + esc(t('settings')) + '</h2></div>' +
+    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('back')) + '">' + ICON.back + '</button><h2>' + esc(t('settings')) + '</h2></div>' +
       '<div class="card"><h3>' + esc(t('skin')) + '</h3><div class="tones" id="tones" style="margin-top:10px"></div></div>' +
       '<div class="card"><h3>' + esc(t('chooseLang')) + '</h3><div class="langs" id="langs" style="margin-top:10px"></div></div>' +
       '<div class="card">' + sw('vo', t('voice'), prefs.voice !== false) + '<div style="height:10px"></div>' + sw('sw', t('swap'), !!prefs.swap) + '</div>' +

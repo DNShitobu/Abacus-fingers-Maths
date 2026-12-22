@@ -15,7 +15,7 @@ const FINGER_REST = [1.0,1.0,0.97,0.94]; // how tightly each folded finger curls
 (async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--use-gl=angle'] });
   const p = await b.newPage({ viewport: { width: 700, height: 900 } });
-  await p.goto('file://' + path.join(__dirname, 'hand.html') + '?w=560&h=720');
+  await p.goto('file://' + path.join(__dirname, 'hand.html') + '?w=1120&h=1440');
   for (const [name, skin, expo] of TONES) {
     fs.mkdirSync(path.join(out, name), { recursive: true });
     const palm = skin.map((v, i) => v + (PALM[i] - v) * 0.2);

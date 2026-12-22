@@ -17,7 +17,7 @@
  "hint": "Indice",
  "continue": "Continuer",
  "home": "Accueil",
- "again": "Réessayer",
+ "again": "S'entraîner encore",
  "tensHand": "Main des dizaines",
  "onesHand": "Main des unités",
  "show": "Montre ce nombre avec tes mains",
@@ -42,5 +42,7 @@
  "off": "Non",
  "plannedTitle": "Bientôt",
  "plannedBody": "Cette leçon est en préparation.",
- "done": "Leçon terminée !"
+ "done": "Leçon terminée !",
+ "solveRem": "Montre les groupes sur la main des dizaines et le reste sur la main des unités",
+ "mixed": "Entraînement mixte (20 questions)"
 }

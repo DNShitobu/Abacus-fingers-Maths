@@ -140,7 +140,7 @@
      6,
      60
     ],
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -212,7 +212,7 @@
     "type": "represent",
     "min": 1,
     "max": 9,
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -283,7 +283,7 @@
    "practice": {
     "type": "represent",
     "tens": true,
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -358,7 +358,7 @@
     "type": "represent",
     "min": 11,
     "max": 99,
-    "count": 8
+    "count": 10
    }
   },
   {
@@ -421,7 +421,7 @@
    ],
    "practice": {
     "type": "add_fingers",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -484,7 +484,7 @@
    ],
    "practice": {
     "type": "add_direct",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -568,7 +568,7 @@
    ],
    "practice": {
     "type": "add2_nocarry",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -629,7 +629,7 @@
    ],
    "practice": {
     "type": "add_small",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -690,7 +690,7 @@
    ],
    "practice": {
     "type": "add_big",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -751,7 +751,7 @@
    ],
    "practice": {
     "type": "sub2_noborrow",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -801,7 +801,7 @@
    ],
    "practice": {
     "type": "sub_small",
-    "count": 6
+    "count": 10
    }
   },
   {
@@ -851,43 +851,453 @@
    ],
    "practice": {
     "type": "sub_big",
-    "count": 6
+    "count": 10
    }
   },
   {
    "id": "l13",
    "level": 4,
-   "planned": true,
    "title": {
     "en": "Times tables with fingers",
     "fr": "Les tables avec les doigts"
+   },
+   "source": "standard",
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Times means adding the same number again and again. 3 times 4 means four 3s.",
+      "fr": "Multiplier, c'est ajouter le même nombre encore et encore. 3 fois 4, c'est quatre fois 3."
+     },
+     "hands": [
+      0,
+      3
+     ],
+     "banner": "3 × 4"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Start with 3 on the Ones Hand.",
+      "fr": "Commence avec 3 sur la main des unités."
+     },
+     "hands": [
+      0,
+      3
+     ],
+     "banner": "3"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Add 3 again. That makes 6.",
+      "fr": "Ajoute encore 3. Cela fait 6."
+     },
+     "hands": [
+      0,
+      6
+     ],
+     "banner": "3 + 3 = 6"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Add 3 again. That makes 9.",
+      "fr": "Ajoute encore 3. Cela fait 9."
+     },
+     "hands": [
+      0,
+      9
+     ],
+     "banner": "6 + 3 = 9"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "One more 3. Now you have added four 3s. The Tens Hand shows 1 and the Ones Hand shows 2.",
+      "fr": "Encore un 3. Tu as ajouté quatre fois 3. La main des dizaines montre 1 et la main des unités montre 2."
+     },
+     "hands": [
+      1,
+      2
+     ],
+     "banner": "3 × 4 = 12"
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "What about 2 times 5? Add 2 five times: 2, 4, 6, 8, 10.",
+      "fr": "Et 2 fois 5 ? Ajoute 2 cinq fois : 2, 4, 6, 8, 10."
+     },
+     "hands": [
+      1,
+      0
+     ],
+     "banner": "2 × 5 = 10"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Times 5 is easy to check. Four 5s: 5, 10, 15, 20.",
+      "fr": "Fois 5, c'est facile à vérifier. Quatre fois 5 : 5, 10, 15, 20."
+     },
+     "hands": [
+      2,
+      0
+     ],
+     "banner": "4 × 5 = 20"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The order does not matter. 3 times 4 and 4 times 3 are both 12.",
+      "fr": "L'ordre ne change rien. 3 fois 4 et 4 fois 3 font 12."
+     },
+     "hands": [
+      1,
+      2
+     ],
+     "banner": "3 × 4 = 4 × 3 = 12"
+    }
+   ],
+   "practice": {
+    "type": "mul_small",
+    "count": 10
    }
   },
   {
    "id": "l14",
    "level": 4,
-   "planned": true,
    "title": {
     "en": "Multiplying bigger numbers",
     "fr": "Multiplier de plus grands nombres"
+   },
+   "source": "standard",
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Big times tables are easier in two parts. 6 times 7 is 6 times 5, plus 6 times 2.",
+      "fr": "Les grandes tables sont plus faciles en deux parties. 6 fois 7, c'est 6 fois 5, plus 6 fois 2."
+     },
+     "hands": [
+      0,
+      6
+     ],
+     "banner": "6 × 7"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "6 times 5 is 30. Show 3 on the Tens Hand.",
+      "fr": "6 fois 5 font 30. Montre 30 avec trois doigts sur la main des dizaines."
+     },
+     "hands": [
+      3,
+      0
+     ],
+     "banner": "6 × 5 = 30"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "6 times 2 is 12. Add it to the hands.",
+      "fr": "6 fois 2 font 12. Ajoute-le sur les mains."
+     },
+     "hands": [
+      4,
+      2
+     ],
+     "banner": "30 + 12"
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "So 6 times 7 is 42!",
+      "fr": "Donc 6 fois 7 font 42 !"
+     },
+     "hands": [
+      4,
+      2
+     ],
+     "banner": "6 × 7 = 42"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Times 10 moves a number to the Tens Hand. 7 times 10 is 70.",
+      "fr": "Fois 10 déplace le nombre sur la main des dizaines. 7 fois 10 font 70."
+     },
+     "hands": [
+      7,
+      0
+     ],
+     "banner": "7 × 10 = 70"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Now a two-digit number. 23 times 3 is 20 times 3, plus 3 times 3.",
+      "fr": "Maintenant un nombre à deux chiffres. 23 fois 3, c'est 20 fois 3, plus 3 fois 3."
+     },
+     "hands": [
+      2,
+      3
+     ],
+     "banner": "23 × 3"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "20 times 3 is 60. Show 6 on the Tens Hand.",
+      "fr": "20 fois 3 font 60. Montre 6 sur la main des dizaines."
+     },
+     "hands": [
+      6,
+      0
+     ],
+     "banner": "20 × 3 = 60"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "3 times 3 is 9. Show 9 on the Ones Hand.",
+      "fr": "3 fois 3 font 9. Montre 9 sur la main des unités."
+     },
+     "hands": [
+      6,
+      9
+     ],
+     "banner": "3 × 3 = 9"
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "So 23 times 3 is 69. The answer must stay under 100 so it fits on two hands.",
+      "fr": "Donc 23 fois 3 font 69. La réponse reste sous 100 pour tenir sur deux mains."
+     },
+     "hands": [
+      6,
+      9
+     ],
+     "banner": "23 × 3 = 69"
+    }
+   ],
+   "practice": {
+    "type": "mul_big",
+    "count": 10
    }
   },
   {
    "id": "l15",
    "level": 4,
-   "planned": true,
    "title": {
     "en": "Division as sharing",
-    "fr": "La division comme partage"
+    "fr": "La division, c'est partager"
+   },
+   "source": "standard",
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Division shares a number into equal groups. 12 divided by 3 asks: how many 3s fit in 12?",
+      "fr": "Diviser, c'est partager en groupes égaux. 12 divisé par 3 demande : combien de fois 3 dans 12 ?"
+     },
+     "hands": [
+      1,
+      2
+     ],
+     "banner": "12 ÷ 3"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 3. That is one group. 9 is left.",
+      "fr": "Enlève 3. C'est un groupe. Il reste 9."
+     },
+     "hands": [
+      0,
+      9
+     ],
+     "banner": "12 − 3 = 9"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 3 again. That is two groups. 6 is left.",
+      "fr": "Enlève encore 3. Ce sont deux groupes. Il reste 6."
+     },
+     "hands": [
+      0,
+      6
+     ],
+     "banner": "9 − 3 = 6"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Again. Three groups. 3 is left.",
+      "fr": "Encore. Trois groupes. Il reste 3."
+     },
+     "hands": [
+      0,
+      3
+     ],
+     "banner": "6 − 3 = 3"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Again. Four groups. Nothing is left.",
+      "fr": "Encore. Quatre groupes. Il ne reste rien."
+     },
+     "hands": [
+      0,
+      0
+     ],
+     "banner": "3 − 3 = 0"
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "We took away 3 four times. So 12 divided by 3 is 4.",
+      "fr": "Nous avons enlevé 3 quatre fois. Donc 12 divisé par 3 font 4."
+     },
+     "hands": [
+      0,
+      4
+     ],
+     "banner": "12 ÷ 3 = 4"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Division is the opposite of times. 3 times 4 is 12, so 12 divided by 3 is 4.",
+      "fr": "La division est le contraire de la multiplication. 3 fois 4 font 12, donc 12 divisé par 3 font 4."
+     },
+     "hands": [
+      0,
+      4
+     ],
+     "banner": "3 × 4 = 12"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Use the times tables you know to find the answer fast. Show the answer on the Ones Hand.",
+      "fr": "Utilise les tables que tu connais pour trouver vite. Montre la réponse sur la main des unités."
+     },
+     "hands": [
+      0,
+      4
+     ],
+     "banner": ""
+    }
+   ],
+   "practice": {
+    "type": "div_exact",
+    "maxd": 5,
+    "count": 10
    }
   },
   {
    "id": "l16",
    "level": 4,
-   "planned": true,
    "title": {
     "en": "Division with leftovers",
     "fr": "La division avec reste"
+   },
+   "source": "standard",
+   "steps": [
+    {
+     "who": "S",
+     "say": {
+      "en": "Sometimes the groups do not come out even. Look at 17 divided by 5.",
+      "fr": "Parfois, le partage ne tombe pas juste. Regarde 17 divisé par 5."
+     },
+     "hands": [
+      1,
+      7
+     ],
+     "banner": "17 ÷ 5"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 5. One group. 12 is left.",
+      "fr": "Enlève 5. Un groupe. Il reste 12."
+     },
+     "hands": [
+      1,
+      2
+     ],
+     "banner": "17 − 5 = 12"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 5 again. Two groups. 7 is left.",
+      "fr": "Enlève encore 5. Deux groupes. Il reste 7."
+     },
+     "hands": [
+      0,
+      7
+     ],
+     "banner": "12 − 5 = 7"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Take away 5 again. Three groups. 2 is left.",
+      "fr": "Enlève encore 5. Trois groupes. Il reste 2."
+     },
+     "hands": [
+      0,
+      2
+     ],
+     "banner": "7 − 5 = 2"
+    },
+    {
+     "who": "C",
+     "say": {
+      "en": "2 is smaller than 5, so I cannot make another group. 2 is the leftover.",
+      "fr": "2 est plus petit que 5, donc je ne peux pas faire un autre groupe. 2, c'est le reste."
+     },
+     "hands": [
+      0,
+      2
+     ],
+     "banner": ""
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "Show the groups on the Tens Hand: 3. Show the leftover on the Ones Hand: 2.",
+      "fr": "Montre les groupes sur la main des dizaines : 3. Montre le reste sur la main des unités : 2."
+     },
+     "hands": [
+      3,
+      2
+     ],
+     "banner": "17 ÷ 5 = 3 r 2"
+    },
+    {
+     "who": "S",
+     "say": {
+      "en": "The leftover is always smaller than the number you divide by.",
+      "fr": "Le reste est toujours plus petit que le nombre par lequel on divise."
+     },
+     "hands": [
+      3,
+      2
+     ],
+     "banner": "3 r 2"
+    }
+   ],
+   "practice": {
+    "type": "div_rem",
+    "maxd": 5,
+    "count": 10
    }
   }
  ]

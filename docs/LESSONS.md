@@ -34,12 +34,14 @@ Please check lessons 5, 6, 8, 9, 11 and 12 against the channel's later videos. C
 | 10 | 3 Subtracting | Two-digit subtracting, no borrow | channel teaser | Two-digit differences, each digit direct |
 | 11 | 3 Subtracting | Small friends, subtracting | standard | 5 to 8 minus a number |
 | 12 | 3 Subtracting | Big friends, subtracting | standard | Borrow from the tens |
-| 13 | 4 Times and sharing | Times tables with fingers | planned | Waiting for the channel's method |
-| 14 | 4 Times and sharing | Multiplying bigger numbers | planned | Waiting for the channel's method |
-| 15 | 4 Times and sharing | Division as sharing | planned | Waiting for the channel's method |
-| 16 | 4 Times and sharing | Division with leftovers | planned | Waiting for the channel's method |
+| 13 | 4 Times and sharing | Times tables with fingers | standard | Times as repeated adding: a 2 to 5 times b 2 to 9 |
+| 14 | 4 Times and sharing | Multiplying bigger numbers | standard | Split the second number (6 x 7 = 6 x 5 + 6 x 2), two-digit x one-digit, x 10, answers up to 99 |
+| 15 | 4 Times and sharing | Division as sharing | standard | Exact division by 2 to 5, answer on the Ones Hand |
+| 16 | 4 Times and sharing | Division with leftovers | standard | Groups on the Tens Hand, leftover on the Ones Hand, divisor 2 to 5 |
 
-Lessons 13 to 16 are empty on purpose. The channel teaches multiplication and division with fingers, but those videos have not been transcribed yet. Add the transcripts and write the lessons in the channel's own method.
+Lessons 13 to 16 use the standard finger methods (repeated adding, splitting a number, repeated taking away). The channel's own multiplication and division videos have not been transcribed. If its method differs, send the transcripts and these four lessons get rewritten.
+
+Practice is 10 questions per lesson, and "Practice more" gives 10 new ones. The home screen has a 20-question mixed practice from lessons 5 to 16.
 
 ## Lesson shape (same for every lesson)
 

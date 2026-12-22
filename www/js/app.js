@@ -141,14 +141,20 @@ const pick = (arr) => arr[rnd(0, arr.length - 1)];
 const pose = (v) => ({ th: v >= 5, f: v >= 5 ? v - 5 : v });
 const addDirect = (a, r) => { const A = pose(a), R = pose(r); return r <= 9 && R.f >= A.f && (R.th || !A.th); };
 const subDirect = (a, r) => { const A = pose(a), R = pose(r); return r >= 0 && R.f <= A.f && (A.th || !R.th); };
-const MINUS = '\u2212';
+const MINUS = '\u2212', TIMES = '\u00d7', DIV = '\u00f7';
 const GEN = {
   represent(p) {
     if (p.items) { const n = pick(p.items); return { text: '', ask: n, answer: n }; }
     if (p.tens) { const n = rnd(1, 9) * 10; return { text: '', ask: n, answer: n }; }
     const n = rnd(p.min, p.max); return { text: '', ask: n, answer: n };
   },
-  add_fingers() { const a = rnd(1, 3), n = rnd(1, 4 - a); return { text: a + ' + ' + n, answer: a + n }; },
+  add_fingers() {
+    const m = Math.random();
+    if (m < 0.45) { const a = rnd(1, 3), n = rnd(1, 4 - a); return { text: a + ' + ' + n, answer: a + n }; }
+    if (m < 0.7) { const a = rnd(1, 3), n = rnd(1, 4 - a); return { text: a * 10 + ' + ' + n * 10, answer: (a + n) * 10 }; }
+    const a1 = rnd(1, 3), n1 = rnd(1, 4 - a1), a10 = rnd(1, 3), n10 = rnd(1, 4 - a10);
+    return { text: (a10 * 10 + a1) + ' + ' + (n10 * 10 + n1), answer: (a10 + n10) * 10 + a1 + n1 };
+  },
   add_direct() {
     for (let k = 0; k < 60; k++) { const a = rnd(1, 8), n = rnd(1, 9), r = a + n; if (r <= 9 && addDirect(a, r) && !(a < 5 && n < 5 && a + n < 5 && Math.random() < 0.6)) return { text: a + ' + ' + n, answer: r }; }
     return { text: '2 + 5', answer: 7 };
@@ -162,7 +168,10 @@ const GEN = {
   },
   add_small() {
     const d = rnd(1, 4), n = rnd(5 - d, 4); if (d + n > 9) return GEN.add_small();
-    return { text: d + ' + ' + n, answer: d + n, hint: '+5 ' + MINUS + (5 - n) };
+    const m = Math.random();
+    if (m < 0.25) return { text: d * 10 + ' + ' + n * 10, answer: (d + n) * 10, hint: '+50 ' + MINUS + (5 - n) * 10 };
+    const T = m < 0.6 ? pick([1, 2, 3, 5, 6, 7, 8, 9]) * 10 : 0;
+    return { text: (T + d) + ' + ' + n, answer: T + d + n, hint: '+5 ' + MINUS + (5 - n) };
   },
   add_big() {
     const d = rnd(1, 9), n = rnd(Math.max(1, 10 - d), 9), tens = pick([0, 1, 2, 3, 5, 6, 7, 8]); const a = tens * 10 + d;
@@ -178,11 +187,38 @@ const GEN = {
   },
   sub_small() {
     const a = rnd(5, 8), n = rnd(a - 4, 4); if (n < 1) return GEN.sub_small();
-    return { text: a + ' ' + MINUS + ' ' + n, answer: a - n, hint: MINUS + '5 +' + (5 - n) };
+    const m = Math.random();
+    if (m < 0.25) return { text: a * 10 + ' ' + MINUS + ' ' + n * 10, answer: (a - n) * 10, hint: MINUS + '50 +' + (5 - n) * 10 };
+    const T = m < 0.6 ? pick([1, 2, 3, 4, 5, 6, 7, 8, 9]) * 10 : 0;
+    return { text: (T + a) + ' ' + MINUS + ' ' + n, answer: T + a - n, hint: MINUS + '5 +' + (5 - n) };
   },
   sub_big() {
     const d = rnd(0, 8), n = rnd(d + 1, 9), tens = pick([1, 2, 3, 4, 6, 7, 8, 9]); const a = tens * 10 + d;
     return { text: a + ' ' + MINUS + ' ' + n, answer: a - n, hint: MINUS + '10 +' + (10 - n) };
+  },
+  mul_small() {
+    const a = rnd(2, 5), b = rnd(2, 9), r = a * b, list = []; for (let i = 0; i < b; i++) list.push(a);
+    return { text: a + ' ' + TIMES + ' ' + b, answer: r, hint: list.join(' + ') };
+  },
+  mul_big() {
+    const m = Math.random();
+    if (m < 0.55) {
+      const a = rnd(6, 9), b = rnd(2, 9), r = a * b;
+      return { text: a + ' ' + TIMES + ' ' + b, answer: r, hint: b >= 5 ? a + ' ' + TIMES + ' 5 = ' + a * 5 + ',  ' + a + ' ' + TIMES + ' ' + (b - 5) + ' = ' + a * (b - 5) : a + ' ' + TIMES + ' ' + b + ' = ' + r };
+    }
+    if (m < 0.85) {
+      const t = rnd(1, 3), o = rnd(1, 4), n = t * 10 + o, k = rnd(2, 4); if (n * k > 99) return GEN.mul_big();
+      return { text: n + ' ' + TIMES + ' ' + k, answer: n * k, hint: t * 10 + ' ' + TIMES + ' ' + k + ' = ' + t * 10 * k + ',  ' + o + ' ' + TIMES + ' ' + k + ' = ' + o * k };
+    }
+    const a = rnd(1, 9); return { text: a + ' ' + TIMES + ' 10', answer: a * 10, hint: a + ' moves to the Tens Hand' };
+  },
+  div_exact(p) {
+    const d = rnd(2, p && p.maxd ? p.maxd : 9), q = rnd(1, 9), n = d * q, list = []; for (let i = 1; i <= q; i++) list.push(d * i);
+    return { text: n + ' ' + DIV + ' ' + d, answer: q, hint: list.join(', ') };
+  },
+  div_rem(p) {
+    const d = rnd(2, p && p.maxd ? p.maxd : 9), q = rnd(1, 9), r = rnd(1, d - 1), n = d * q + r; if (n > 99) return GEN.div_rem(p);
+    return { text: n + ' ' + DIV + ' ' + d, answer: q * 10 + r, rem: true, hint: d + ' ' + TIMES + ' ' + q + ' = ' + d * q + ', ' + n + ' ' + MINUS + ' ' + d * q + ' = ' + r };
   },
 };
 function makeQuestions(lesson, n) {
@@ -193,8 +229,17 @@ function makeQuestions(lesson, n) {
   }
   return out;
 }
-const promptParts = (q) => (q.ask !== undefined ? { big: String(q.ask), small: t('show') } : { big: q.text, small: t('solve') });
-const spoken = (q) => { const p = promptParts(q); return (p.big + '. ' + p.small).replace(/\u2212/g, ' ' + (lang() === 'fr' ? 'moins' : 'minus') + ' ').replace(/\+/g, ' ' + (lang() === 'fr' ? 'plus' : 'plus') + ' '); };
+const promptParts = (q) => (q.ask !== undefined ? { big: String(q.ask), small: t('show') } : { big: q.text, small: t(q.rem ? 'solveRem' : 'solve') });
+const fmtAns = (q, v) => (q.rem ? Math.floor(v / 10) + ' r ' + (v % 10) : String(v));
+function makeMixed(n) {
+  const pool = data.lessons.filter((l) => !l.planned && l.practice && l.level >= 2), out = [], seen = new Set();
+  for (let k = 0; out.length < n && k < 300; k++) {
+    const l = pick(pool), q = GEN[l.practice.type](l.practice), key = q.text + '|' + q.answer;
+    if (seen.has(key)) continue; seen.add(key); q.lesson = l.id; out.push(q);
+  }
+  return out;
+}
+const spoken = (q) => { const p = promptParts(q); return (p.big + '. ' + p.small).replace(/\u2212/g, ' ' + (lang() === 'fr' ? 'moins' : 'minus') + ' ').replace(/\u00d7/g, ' ' + (lang() === 'fr' ? 'fois' : 'times') + ' ').replace(/\u00f7/g, ' ' + (lang() === 'fr' ? 'divisé par' : 'divided by') + ' ').replace(/\+/g, ' ' + (lang() === 'fr' ? 'plus' : 'plus') + ' '); };
 window.AF_TEST = { GEN };
 
 /* ---------- app state and routing ---------- */
@@ -222,6 +267,7 @@ const screens = {
     const lessons = data.lessons, wrongCount = wrong.length;
     let html = '<div class="top"><h1 style="font-size:24px;flex:1">' + esc(t('appName')) + '</h1><button class="icon" id="set" aria-label="' + esc(t('settings')) + '">⚙</button></div>';
     if (wrongCount) html += '<button class="btn alt" id="rev">' + esc(t('review')) + ' (' + wrongCount + ')</button>';
+    html += '<button class="btn" id="mix">' + esc(t('mixed')) + '</button>';
     data.levels.forEach((lv) => {
       html += '<div><div class="lvl">' + esc(t('level')) + ' ' + lv.id + ': ' + esc(tx(lv.title)) + '</div><div class="lessons">';
       lessons.filter((l) => l.level === lv.id).forEach((l) => {
@@ -233,6 +279,7 @@ const screens = {
     });
     app.innerHTML = html;
     document.getElementById('set').onclick = () => go('settings');
+    document.getElementById('mix').onclick = () => go('quiz', { mixed: true });
     const rv = document.getElementById('rev'); if (rv) rv.onclick = () => go('quiz', { review: true });
     app.querySelectorAll('.lesson').forEach((b) => (b.onclick = () => {
       const l = lessons.find((x) => x.id === b.dataset.id); go(l.planned ? 'planned' : 'lesson', l);
@@ -271,18 +318,18 @@ const screens = {
   },
   quiz(arg) {
     let qs, lesson = arg.lesson;
-    if (arg.review) qs = wrong.slice(-6).reverse().map((w) => Object.assign({}, w)); else qs = makeQuestions(lesson, lesson.practice.count || 6);
+    if (arg.review) qs = wrong.slice(-10).reverse().map((w) => Object.assign({}, w)); else if (arg.mixed) qs = makeMixed(20); else qs = makeQuestions(lesson, lesson.practice.count || 10);
     if (!qs.length) { app.innerHTML = '<div class="top"><button class="icon" id="bk">←</button></div><div class="card"><p>' + esc(t('reviewEmpty')) + '</p></div>'; document.getElementById('bk').onclick = () => go('home'); return; }
     let i = 0, correct = 0, checked = false;
-    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('home')) + '">←</button><h2>' + esc(arg.review ? t('review') : tx(lesson.title)) + '</h2><span class="note" id="cnt"></span></div>' +
+    app.innerHTML = '<div class="top"><button class="icon" id="bk" aria-label="' + esc(t('home')) + '">←</button><h2>' + esc(arg.review ? t('review') : arg.mixed ? t('mixed') : tx(lesson.title)) + '</h2><span class="note" id="cnt"></span></div>' +
       '<p class="prompt" id="pr"></p><div class="board"><div class="num" id="rd"></div><div id="pv"></div></div>' +
       '<p class="note" id="hn">' + esc(t('tapHint')) + '</p><p class="fb" id="fb"></p>' +
       '<div class="row"><button class="btn alt grow" id="hint">' + esc(t('hint')) + '</button><button class="btn grow" id="chk">' + esc(t('check')) + '</button></div>';
     const $ = (id) => document.getElementById(id);
-    const pair = makePair({ interactive: true, onChange: (v) => { $('rd').textContent = v[0] * 10 + v[1]; } });
+    const pair = makePair({ interactive: true, onChange: (v) => { const q = qs[i]; $('rd').textContent = q && q.rem ? v[0] + ' r ' + v[1] : v[0] * 10 + v[1]; } });
     $('pv').appendChild(pair.el);
     const ask = () => {
-      const q = qs[i]; checked = false; pair.set([0, 0]); $('rd').textContent = '0';
+      const q = qs[i]; checked = false; pair.set([0, 0]); $('rd').textContent = fmtAns(q, 0);
       $('pr').innerHTML = '<span class="bigq">' + esc(promptParts(q).big) + '</span>' + esc(promptParts(q).small); $('fb').textContent = ''; $('fb').className = 'fb'; $('hn').textContent = t('tapHint');
       $('cnt').textContent = (i + 1) + '/' + qs.length; $('chk').textContent = t('check'); $('chk').className = 'btn grow'; $('hint').disabled = false;
       speak(spoken(q));
@@ -297,15 +344,15 @@ const screens = {
         correct++; beep(true); $('fb').textContent = t('right'); $('fb').className = 'fb good';
         if (arg.review) wrong = wrong.filter((w) => !(w.text === q.text && w.answer === q.answer && w.ask === q.ask));
       } else {
-        beep(false); $('fb').textContent = t('wrong', { n: q.answer }); $('fb').className = 'fb bad'; pair.set([Math.floor(q.answer / 10), q.answer % 10]);
-        $('rd').textContent = q.answer;
-        if (!arg.review) { wrong = wrong.filter((w) => !(w.text === q.text && w.answer === q.answer)); wrong.push({ text: q.text, ask: q.ask, answer: q.answer, lesson: q.lesson }); wrong = wrong.slice(-30); }
+        beep(false); $('fb').textContent = t('wrong', { n: fmtAns(q, q.answer) }); $('fb').className = 'fb bad'; pair.set([Math.floor(q.answer / 10), q.answer % 10]);
+        $('rd').textContent = fmtAns(q, q.answer);
+        if (!arg.review) { wrong = wrong.filter((w) => !(w.text === q.text && w.answer === q.answer)); wrong.push({ text: q.text, ask: q.ask, answer: q.answer, rem: q.rem, lesson: q.lesson }); wrong = wrong.slice(-30); }
       }
       store.set('af.wrong', wrong); $('chk').textContent = t('continue'); $('chk').className = 'btn grow good'; $('hint').disabled = true;
     };
     const finish = () => {
       const total = qs.length, stars = correct === total ? 3 : correct >= total - 1 ? 2 : correct >= Math.ceil(total / 2) ? 1 : 0;
-      if (!arg.review) { const prev = progress[lesson.id] || { stars: 0 }; progress[lesson.id] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best || 0, correct) }; store.set('af.progress', progress); }
+      if (!arg.review && !arg.mixed) { const prev = progress[lesson.id] || { stars: 0 }; progress[lesson.id] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best || 0, correct) }; store.set('af.progress', progress); }
       app.innerHTML = '<div class="card"><h2>' + esc(t('done')) + '</h2></div><div class="stars">' + starsStr(stars) + '</div><p class="prompt">' + esc(t('result', { c: correct, t: total })) + '</p>' +
         '<div class="row"><button class="btn alt grow" id="again">' + esc(t('again')) + '</button><button class="btn grow" id="home">' + esc(t('home')) + '</button></div>';
       $2('again').onclick = () => go('quiz', arg); $2('home').onclick = () => go('home');

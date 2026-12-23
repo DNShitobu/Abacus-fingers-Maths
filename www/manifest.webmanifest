@@ -1,0 +1,18 @@
+{
+ "name": "Finger Abacus",
+ "short_name": "Finger Abacus",
+ "description": "Learn maths with your hands. Free and offline.",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

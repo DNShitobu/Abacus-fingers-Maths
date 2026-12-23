@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Finger Abacus</string>
+    <string name="title_activity_main">Finger Abacus</string>
+    <string name="package_name">com.dnshitobu.fingerabacus</string>
+    <string name="custom_url_scheme">com.dnshitobu.fingerabacus</string>
+</resources>

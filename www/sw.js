@@ -1,5 +1,5 @@
 /* Offline cache for the web version. The Android app bundles these files and does not need it. */
-const V = 'af-v3';
+const V = 'af-v4';
 const TONES = ['honey', 'caramel', 'chestnut', 'cocoa', 'espresso', 'ebony'];
 const FILES = ['./', 'index.html', 'css/app.css', 'js/app.js', 'content/lessons.json', 'locales/en.json', 'locales/fr.json', 'locales/dag.json', 'manifest.webmanifest', 'assets/icon.svg'];
 TONES.forEach((t) => { for (let v = 0; v <= 9; v++) FILES.push('assets/hands/' + t + '/' + v + '.webp'); });
